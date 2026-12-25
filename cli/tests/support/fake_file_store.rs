@@ -4,8 +4,8 @@
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
-use stingy4rust_cli::ports::file_store::FileStore;
-use stingy4rust_cli::ports::store_failure::StoreFailure;
+use stingy4rust_cli::system::ports::file_store::FileStore;
+use stingy4rust_cli::system::ports::store_failure::StoreFailure;
 
 // Files held in memory, by path; one that refuses every write if asked to.
 pub struct FakeFileStore {

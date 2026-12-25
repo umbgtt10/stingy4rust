@@ -9,6 +9,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Stage 2 runs grout4rust and shuck4rust right behind stern4rust, on
+  serge4rust 0.3.5: the design rules and the test rules, stern4rust's own
+  until it split into three tools at 0.28. Every member holds them, with no
+  baseline. CI installs both.
+- **Breaking, for `stingy4rust-core`:** `Bookkeeping` and `RunStatus`, two of
+  the parts of a `Tally`, sit beside it in `figures/`, so that `figures/`,
+  `ledger/` and `run/` no longer import one another in a loop; nothing else
+  changes. The paths a dependent imports change:
+  - `stingy4rust::ledger::bookkeeping` -> `stingy4rust::figures::bookkeeping`
+  - `stingy4rust::ledger::run_status` -> `stingy4rust::figures::run_status`
+- `cargo-stingy4rust`'s library moves six of its modules, so that no file in a
+  subfolder imports a file of the folder above it; nothing else changes.
+  `Unable`, the error the `CommandRunner` port returns, sits beside the ports,
+  and the ports beside the system they stand for, since `src/` and `tests/`
+  already hold the five subfolders stern4rust allows a directory. The paths
+  change:
+  - `stingy4rust_cli::unable` -> `stingy4rust_cli::system::ports::unable`
+  - `stingy4rust_cli::ports::command_output` -> `stingy4rust_cli::system::ports::command_output`
+  - `stingy4rust_cli::ports::command_runner` -> `stingy4rust_cli::system::ports::command_runner`
+  - `stingy4rust_cli::ports::file_store` -> `stingy4rust_cli::system::ports::file_store`
+  - `stingy4rust_cli::ports::invocation` -> `stingy4rust_cli::system::ports::invocation`
+  - `stingy4rust_cli::ports::store_failure` -> `stingy4rust_cli::system::ports::store_failure`
+- Stage 2 runs cargo-mudball4rust right behind cargo-shear, on serge4rust
+  0.3.6: every import between a crate's files, and every dependency between
+  the workspace's crates, follows the folder tree as one DAG, and no crate's
+  figure rises above `mudball4rust-baseline.json`, which holds no offence.
+  CI installs the tool.
+
 ### Removed
 
 - `just sync` and `cargo xtask sync`: stage 1 no longer starts with

@@ -9,7 +9,5 @@ pub mod command_line;
 pub mod entry_point;
 pub mod formats;
 pub mod outcome;
-pub mod ports;
 pub mod profiles;
 pub mod system;
-pub mod unable;

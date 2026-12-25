@@ -4,9 +4,9 @@
 
 use alloc::string::String;
 
+use crate::figures::bookkeeping::Bookkeeping;
 use crate::figures::flat_figures::FlatFigures;
-use crate::ledger::bookkeeping::Bookkeeping;
-use crate::ledger::run_status::RunStatus;
+use crate::figures::run_status::RunStatus;
 use crate::report::json_writer::JsonWriter;
 use crate::report::profile_report::ProfileReport;
 use crate::report::report::Report;

@@ -2,17 +2,17 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
+use stingy4rust::figures::bookkeeping::Bookkeeping;
 use stingy4rust::figures::heap_figures::HeapFigures;
 use stingy4rust::figures::operation_figures::OperationFigures;
+use stingy4rust::figures::run_status::RunStatus;
 use stingy4rust::figures::scope_figures::ScopeFigures;
 use stingy4rust::figures::scope_name::ScopeName;
 use stingy4rust::figures::store_figures::StoreFigures;
 use stingy4rust::figures::tally::Tally;
 use stingy4rust::figures::wire_figures::WireFigures;
-use stingy4rust::ledger::bookkeeping::Bookkeeping;
 use stingy4rust::ledger::ledger_tables::LedgerTables;
 use stingy4rust::ledger::max_depth::MAX_DEPTH;
-use stingy4rust::ledger::run_status::RunStatus;
 
 const LEDGER_BYTES: u64 = 4096;
 const OTHER_THREAD: usize = 2;

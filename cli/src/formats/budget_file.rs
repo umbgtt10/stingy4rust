@@ -12,7 +12,7 @@ use stingy4rust::budget::budget::Budget;
 use stingy4rust::budget::profile_budget::ProfileBudget;
 use stingy4rust::budget::tolerance::Tolerance;
 
-use crate::unable::Unable;
+use crate::system::ports::unable::Unable;
 
 const KIND: &str = "budget";
 const VERSION: u64 = 1;

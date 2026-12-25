@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT
 
 use std::alloc::System;
+use stingy4rust::figures::run_status::RunStatus;
 use stingy4rust::figures::scope_name::ScopeName;
-use stingy4rust::ledger::run_status::RunStatus;
 use stingy4rust::run::measuring::Measuring;
 use stingy4rust::run::recorder::Recorder;
 use stingy4rust_host::stingy::Stingy;

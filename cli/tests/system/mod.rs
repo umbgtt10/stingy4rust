@@ -3,4 +3,5 @@
 // SPDX-License-Identifier: MIT
 
 pub mod disk_file_store_tests;
+pub mod ports;
 pub mod system_command_runner_tests;

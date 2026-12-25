@@ -6,7 +6,7 @@ use stingy4rust::budget::measured_profile::MeasuredProfile;
 use stingy4rust::figures::figure::Figure;
 use stingy4rust_cli::formats::report_file::ReportFile;
 use stingy4rust_cli::formats::reported_profile::ReportedProfile;
-use stingy4rust_cli::unable::Unable;
+use stingy4rust_cli::system::ports::unable::Unable;
 
 const REPORT: &str = r#"{
   "stingy4rust": "report",

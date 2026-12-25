@@ -6,10 +6,10 @@ use crate::support::fake_command_runner::FakeCommandRunner;
 use crate::support::fake_file_store::FakeFileStore;
 use crate::support::sample::report;
 use crate::support::sample::report_path;
-use stingy4rust_cli::ports::invocation::Invocation;
 use stingy4rust_cli::profiles::profile_runner::ProfileRunner;
 use stingy4rust_cli::profiles::profile_target::ProfileTarget;
-use stingy4rust_cli::unable::Unable;
+use stingy4rust_cli::system::ports::invocation::Invocation;
+use stingy4rust_cli::system::ports::unable::Unable;
 
 fn target() -> ProfileTarget {
     ProfileTarget {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 use stingy4rust_cli::formats::budget_file::BudgetFile;
-use stingy4rust_cli::unable::Unable;
+use stingy4rust_cli::system::ports::unable::Unable;
 
 const BUDGET: &str = "stingy4rust-budget.json";
 const UNSORTED: &str = r#"{

@@ -7,10 +7,10 @@ use std::io::stderr;
 use std::process::Command;
 use std::process::Stdio;
 
-use crate::ports::command_output::CommandOutput;
-use crate::ports::command_runner::CommandRunner;
-use crate::ports::invocation::Invocation;
-use crate::unable::Unable;
+use crate::system::ports::command_output::CommandOutput;
+use crate::system::ports::command_runner::CommandRunner;
+use crate::system::ports::invocation::Invocation;
+use crate::system::ports::unable::Unable;
 
 // Runs a program on this machine. One whose output passes through writes it
 // all to the subcommand's standard error, as it goes, so a long build shows

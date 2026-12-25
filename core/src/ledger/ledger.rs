@@ -7,9 +7,9 @@ use core::sync::atomic::Ordering;
 
 use spin::Mutex;
 
+use crate::figures::bookkeeping::Bookkeeping;
 use crate::figures::scope_name::ScopeName;
 use crate::figures::tally::Tally;
-use crate::ledger::bookkeeping::Bookkeeping;
 use crate::ledger::ledger_tables::LedgerTables;
 use crate::run::recorder::Recorder;
 

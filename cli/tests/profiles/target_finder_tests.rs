@@ -6,7 +6,7 @@ use crate::support::fake_command_runner::FakeCommandRunner;
 use crate::support::sample::metadata;
 use stingy4rust_cli::profiles::profile_target::ProfileTarget;
 use stingy4rust_cli::profiles::target_finder::TargetFinder;
-use stingy4rust_cli::unable::Unable;
+use stingy4rust_cli::system::ports::unable::Unable;
 
 fn measured() -> ProfileTarget {
     ProfileTarget {

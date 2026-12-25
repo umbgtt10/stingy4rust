@@ -2,17 +2,17 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
+use stingy4rust::figures::bookkeeping::Bookkeeping;
 use stingy4rust::figures::figure::Figure;
 use stingy4rust::figures::flat_figures::FlatFigures;
 use stingy4rust::figures::heap_figures::HeapFigures;
 use stingy4rust::figures::operation_figures::OperationFigures;
+use stingy4rust::figures::run_status::RunStatus;
 use stingy4rust::figures::scope_figures::ScopeFigures;
 use stingy4rust::figures::scope_name::ScopeName;
 use stingy4rust::figures::store_figures::StoreFigures;
 use stingy4rust::figures::tally::Tally;
 use stingy4rust::figures::wire_figures::WireFigures;
-use stingy4rust::ledger::bookkeeping::Bookkeeping;
-use stingy4rust::ledger::run_status::RunStatus;
 
 fn figure(path: &str, value: u64) -> Figure {
     Figure {

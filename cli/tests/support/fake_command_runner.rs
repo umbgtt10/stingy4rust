@@ -4,10 +4,10 @@
 
 use crate::support::fake_file_store::FakeFileStore;
 use std::cell::RefCell;
-use stingy4rust_cli::ports::command_output::CommandOutput;
-use stingy4rust_cli::ports::command_runner::CommandRunner;
-use stingy4rust_cli::ports::invocation::Invocation;
-use stingy4rust_cli::unable::Unable;
+use stingy4rust_cli::system::ports::command_output::CommandOutput;
+use stingy4rust_cli::system::ports::command_runner::CommandRunner;
+use stingy4rust_cli::system::ports::invocation::Invocation;
+use stingy4rust_cli::system::ports::unable::Unable;
 
 // Answers each command -- keyed by its program and first argument -- as it was
 // told to, keeps every invocation, and when `cargo test` runs writes the

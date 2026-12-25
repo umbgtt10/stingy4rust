@@ -6,7 +6,7 @@ use crate::support::fake_environment::FakeEnvironment;
 use crate::support::fake_measuring::FakeMeasuring;
 use crate::support::fake_report_sink::FakeReportSink;
 use std::process::ExitCode;
-use stingy4rust::ledger::run_status::RunStatus;
+use stingy4rust::figures::run_status::RunStatus;
 use stingy4rust::run::profile::Profile;
 use stingy4rust::run::run::Run;
 use stingy4rust_host::profile_main::ProfileMain;

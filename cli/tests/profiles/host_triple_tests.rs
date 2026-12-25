@@ -6,7 +6,7 @@ use crate::support::fake_command_runner::FakeCommandRunner;
 use crate::support::sample::RUSTC;
 use crate::support::sample::TARGET;
 use stingy4rust_cli::profiles::host_triple::HostTriple;
-use stingy4rust_cli::unable::Unable;
+use stingy4rust_cli::system::ports::unable::Unable;
 
 #[test]
 fn read_of_rustc_s_version_is_its_host_line() {

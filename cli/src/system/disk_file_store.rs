@@ -10,8 +10,8 @@ use std::io::Error;
 use std::io::ErrorKind;
 use std::path::Path;
 
-use crate::ports::file_store::FileStore;
-use crate::ports::store_failure::StoreFailure;
+use crate::system::ports::file_store::FileStore;
+use crate::system::ports::store_failure::StoreFailure;
 
 // Files on disk: one not there reads as none and removes as done, and a
 // write makes the directories above it first.

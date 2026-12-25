@@ -12,8 +12,11 @@ use serge4rust::gates::crap_gate::CrapGate;
 use serge4rust::gates::deny_gate::DenyGate;
 use serge4rust::gates::dry_gate::DryGate;
 use serge4rust::gates::gate::Gate;
+use serge4rust::gates::grout_gate::GroutGate;
 use serge4rust::gates::iceberg_gate::IcebergGate;
+use serge4rust::gates::mudball_gate::MudballGate;
 use serge4rust::gates::shear_gate::ShearGate;
+use serge4rust::gates::shuck_gate::ShuckGate;
 use serge4rust::gates::stage::Stage;
 use serge4rust::gates::stage_failure::StageFailure;
 use serge4rust::gates::stern_gate::SternGate;
@@ -162,11 +165,23 @@ fn run_stage2() -> ExitCode {
     // call, so a hand-run of `cargo stern4rust` from the repository root sees
     // exactly what this sees.
     let stern = SternGate::new(&runner, manifest_path.clone(), Vec::new());
+    // Right behind stern4rust and on the same members, the design rules and
+    // the test rules: stern4rust's own until it split into three tools at 0.28.
+    let grout = GroutGate::new(&runner, manifest_path.clone(), Vec::new());
+    let shuck = ShuckGate::new(&runner, manifest_path.clone(), Vec::new());
 
     // Fourth: every declared dependency used, in the section that uses it. Its
     // corrections edit manifests only, so they move nothing the gates behind it
     // measure, and it costs a second.
     let shear = ShearGate::new(&runner, manifest_path.clone());
+
+    // Then the folder tree as one DAG, for stern4rust's reason: its corrections
+    // are files moved between folders and dependencies dropped. Every member,
+    // xtask too, in one call over the root: no subfolder imports its parent
+    // folder's own files, no folder's entries import each other in a loop, and
+    // no crate's figure rises above mudball4rust-baseline.json. After
+    // cargo-shear, whose corrections drop dependencies it reads.
+    let mudball = MudballGate::new(&runner, manifest_path.clone());
 
     // Fifth, for the same reason stern4rust runs early: removing a duplicate
     // moves code between files, which changes what crap, twin and iceberg,
@@ -243,7 +258,10 @@ fn run_stage2() -> ExitCode {
         &boundary,
         &confined,
         &stern,
+        &grout,
+        &shuck,
         &shear,
+        &mudball,
         &dry,
         &crap,
         &twin,

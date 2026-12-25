@@ -4,13 +4,13 @@
 
 use alloc::vec::Vec;
 
+use crate::figures::bookkeeping::Bookkeeping;
 use crate::figures::heap_figures::HeapFigures;
 use crate::figures::operation_figures::OperationFigures;
+use crate::figures::run_status::RunStatus;
 use crate::figures::scope_figures::ScopeFigures;
 use crate::figures::store_figures::StoreFigures;
 use crate::figures::wire_figures::WireFigures;
-use crate::ledger::bookkeeping::Bookkeeping;
-use crate::ledger::run_status::RunStatus;
 
 // Everything one run counted, handed back when it ends: whether it could be
 // measured, the run's heap and peak, each scope's figures -- `(outside scopes)`

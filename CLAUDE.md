@@ -98,8 +98,9 @@ mudball4rust holds every import between a crate's files, and every dependency
 between the workspace's crates -- dev-dependencies included -- to one DAG that
 follows the folder tree, and ranks each crate and the workspace by NCCD against
 `mudball4rust-baseline.json`. The workspace reached zero offences when the gate
-arrived (2026-12-25), so the baseline holds only the figures. Re-record it only
-to record figures lower, at the owner's word: `cargo mudball4rust
+arrived (2026-12-25), so the baseline holds only the figures; it was recorded,
+and the change merged into `main`, at the owner's word. Re-record it only to
+record figures lower, at the owner's word: `cargo mudball4rust
 --write-baseline`.
 
 dry4rust checks the published crates' sources at floor 25 against

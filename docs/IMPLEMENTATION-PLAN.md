@@ -192,8 +192,8 @@ stingy4rust/
 
 | folder | files |
 |---|---|
-| `core/src/ledger/` | `ledger.rs` (`Ledger`), `ledger_tables.rs` (`LedgerTables`, the state behind the lock), `block_table.rs` (`BlockTable`), `block_entry.rs` (record), `scope_table.rs` (`ScopeTable`), `scope_slot.rs` (record), `frame_stack.rs` (`FrameStack`), `frame.rs` (record), `name_table.rs` (`NameTable`), `name_slot.rs` (record), `run_status.rs` (enum), `bookkeeping.rs` (record), `max_depth.rs` (the constant) |
-| `core/src/figures/` | `scope_name.rs`, `heap_figures.rs`, `scope_figures.rs`, `wire_figures.rs`, `store_figures.rs`, `operation_figures.rs`, `tally.rs` (records), `figure.rs` (record: path, value), `flat_figures.rs` (`FlatFigures`: a tally as paths and values) |
+| `core/src/ledger/` | `ledger.rs` (`Ledger`), `ledger_tables.rs` (`LedgerTables`, the state behind the lock), `block_table.rs` (`BlockTable`), `block_entry.rs` (record), `scope_table.rs` (`ScopeTable`), `scope_slot.rs` (record), `frame_stack.rs` (`FrameStack`), `frame.rs` (record), `name_table.rs` (`NameTable`), `name_slot.rs` (record), `max_depth.rs` (the constant) |
+| `core/src/figures/` | `scope_name.rs`, `heap_figures.rs`, `scope_figures.rs`, `wire_figures.rs`, `store_figures.rs`, `operation_figures.rs`, `tally.rs` (records), `figure.rs` (record: path, value), `flat_figures.rs` (`FlatFigures`: a tally as paths and values), `run_status.rs` (enum) and `bookkeeping.rs` (record), the two fields of `Tally` the ledger fills |
 | `core/src/run/` | `recorder.rs` (trait), `measuring.rs` (trait), `profile.rs` (record), `run.rs` (`Run`), `scope_guard.rs`, `operation_guard.rs`, `wire_meter.rs`, `storage_meter.rs` |
 | `core/src/report/` | `report.rs`, `profile_report.rs` (records), `json_writer.rs` (`JsonWriter`), `report_json.rs` (`ReportJson`) |
 | `core/src/budget/` | `budget.rs`, `profile_budget.rs`, `figure_verdict.rs`, `check_outcome.rs` (records), `tolerance.rs` (`Tolerance`), `verdict.rs` (enum), `comparison.rs` (`Comparison`), `recording.rs` (`Recording`) |
@@ -450,9 +450,10 @@ codes; the tool's own gate on the fixture.
 **Files**: `core/src/budget/` (section 4.1); `cli/src/`:
 `command_line/` (`arguments.rs` with clap's derive -- the first argument cargo
 passes is `stingy4rust`, which the parser accepts and drops, as dry4rust's
-does; `command.rs`, `output_format.rs`), `ports/` (`command_runner.rs`,
-`file_store.rs` -- traits), `system/` (`system_command_runner.rs`,
-`disk_file_store.rs`), `discovery/` (`target_finder.rs` -- reads
+does; `command.rs`, `output_format.rs`), `system/` (`system_command_runner.rs`,
+`disk_file_store.rs`, and `ports/` beneath it: `command_runner.rs`,
+`file_store.rs` -- traits -- and `unable.rs`, the failure they share),
+`discovery/` (`target_finder.rs` -- reads
 `cargo metadata --format-version 1 --no-deps`; `host_triple.rs` -- reads
 `rustc -vV`'s `host:` line; `profile_target.rs`, record), `measure/`
 (`profile_runner.rs` -- runs `cargo test --release --package P --test stingy`

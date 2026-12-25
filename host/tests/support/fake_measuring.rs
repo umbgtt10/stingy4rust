@@ -4,11 +4,11 @@
 
 use std::collections::VecDeque;
 use std::sync::Mutex;
+use stingy4rust::figures::bookkeeping::Bookkeeping;
 use stingy4rust::figures::heap_figures::HeapFigures;
+use stingy4rust::figures::run_status::RunStatus;
 use stingy4rust::figures::scope_name::ScopeName;
 use stingy4rust::figures::tally::Tally;
-use stingy4rust::ledger::bookkeeping::Bookkeeping;
-use stingy4rust::ledger::run_status::RunStatus;
 use stingy4rust::run::measuring::Measuring;
 use stingy4rust::run::recorder::Recorder;
 

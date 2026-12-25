@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use stingy4rust_cli::unable::Unable;
+use stingy4rust_cli::system::ports::unable::Unable;
 
 #[test]
 fn to_string_of_a_run_not_measured_names_the_profile_and_its_status() {

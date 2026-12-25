@@ -8,7 +8,7 @@ use stingy4rust::budget::measured_profile::MeasuredProfile;
 
 use crate::formats::figure_list::FigureList;
 use crate::formats::reported_profile::ReportedProfile;
-use crate::unable::Unable;
+use crate::system::ports::unable::Unable;
 
 const VERSION: u64 = 1;
 

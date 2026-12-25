@@ -2,12 +2,12 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
+use stingy4rust::figures::bookkeeping::Bookkeeping;
 use stingy4rust::figures::heap_figures::HeapFigures;
+use stingy4rust::figures::run_status::RunStatus;
 use stingy4rust::figures::scope_figures::ScopeFigures;
 use stingy4rust::figures::scope_name::ScopeName;
 use stingy4rust::figures::tally::Tally;
-use stingy4rust::ledger::bookkeeping::Bookkeeping;
-use stingy4rust::ledger::run_status::RunStatus;
 use stingy4rust::report::profile_report::ProfileReport;
 use stingy4rust::report::report::Report;
 use stingy4rust::report::report_json::ReportJson;

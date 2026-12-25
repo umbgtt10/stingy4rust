@@ -5,8 +5,8 @@
 use std::fs::read_to_string;
 use std::fs::write;
 use std::path::Path;
-use stingy4rust_cli::ports::file_store::FileStore;
 use stingy4rust_cli::system::disk_file_store::DiskFileStore;
+use stingy4rust_cli::system::ports::file_store::FileStore;
 use tempfile::TempDir;
 
 fn path_in(scratch: &TempDir, name: &str) -> String {

@@ -4,7 +4,7 @@
 
 use std::process::ExitCode;
 
-use stingy4rust::ledger::run_status::RunStatus;
+use stingy4rust::figures::run_status::RunStatus;
 use stingy4rust::report::profile_report::ProfileReport;
 use stingy4rust::report::report::Report;
 use stingy4rust::report::report_json::ReportJson;

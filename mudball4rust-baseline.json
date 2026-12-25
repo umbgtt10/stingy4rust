@@ -1,0 +1,34 @@
+{
+  "figures": [
+    {
+      "nccd": 5.1136230507382745,
+      "scope": "stingy4rust-core"
+    },
+    {
+      "nccd": 2.098353370543289,
+      "scope": "cargo-stingy4rust"
+    },
+    {
+      "nccd": 3.074929088189373,
+      "scope": "stingy4rust-host"
+    },
+    {
+      "nccd": 0.0,
+      "scope": "stingy4rust-board"
+    },
+    {
+      "nccd": 1.7483548422689419,
+      "scope": "validation"
+    },
+    {
+      "nccd": 2.615186914019355,
+      "scope": "xtask"
+    },
+    {
+      "nccd": 23.106326950903007,
+      "scope": "workspace"
+    }
+  ],
+  "findings": [],
+  "version": 1
+}

@@ -63,7 +63,7 @@ code, each gate a `Gate`: over a `CommandRunner` where it runs a program, or a
 `DirectoryRunner` where it runs one in a directory of its own, over
 `SourceFiles` where it reads the sources. The gates, the stage, the runners,
 the failures, the crap report and the commit scoring come from serge4rust, from
-crates.io (`serge4rust = "0.3.6"`). xtask keeps `main.rs`, which says which
+crates.io (`serge4rust = "0.3.7"`). xtask keeps `main.rs`, which says which
 gates run, in what order, with this repository's constants, and the gates only
 this repository runs: unsafe confined, and own budget, which runs the
 subcommand in the fixture's workspace. A gate that needs a change is changed in
@@ -77,6 +77,7 @@ serge4rust and released, never patched in place. In this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo octopus4rust` | does any struct holding injected collaborators write two of them on one path in too many methods, or tangle them too much |
 | `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled than `mudball4rust-baseline.json` |
 | `cargo dry4rust` | did this change add duplicated code (floor 25, zero ceilings against `dry4rust-baseline.json`) |
 | `cargo crap4rust` | is any function complex and untested |
@@ -91,7 +92,9 @@ cheap, second; stern third, because its corrections are renames and moves,
 with grout and shuck, its siblings since it split at 0.28, right behind it;
 mudball behind cargo-shear, for stern's reason -- its corrections move files
 between folders -- and because the dependencies the shear drops are ones it
-reads; cargo-deny next to last, because its advisories change without the code
+reads; octopus right before mudball, for the same reason -- its corrections
+move methods and create files, which the folder rule then measures;
+cargo-deny next to last, because its advisories change without the code
 changing; the tool's own budget last, because it builds the fixture in release.
 
 mudball4rust holds every import between a crate's files, and every dependency
@@ -102,6 +105,12 @@ arrived (2026-12-25), so the baseline holds only the figures; it was recorded,
 and the change merged into `main`, at the owner's word. Re-record it only to
 record figures lower, at the owner's word: `cargo mudball4rust
 --write-baseline`.
+
+octopus4rust measures each struct that holds injected collaborators -- its
+arms -- and refuses one whose crossings, the methods writing two arms on one
+path, or whose knot, how far they tangle them, reaches a threshold. No struct
+reached one when the gate arrived (2026-12-25), so there is no
+`octopus4rust-baseline.json`.
 
 dry4rust checks the published crates' sources at floor 25 against
 `dry4rust-baseline.json`, the duplication accepted with a reason, so it fails
@@ -117,6 +126,7 @@ gate's exclusions and floor:
 `cargo install --locked cargo-stern4rust`
 `cargo install --locked cargo-grout4rust`
 `cargo install --locked cargo-shuck4rust`
+`cargo install --locked cargo-octopus4rust`
 `cargo install --locked cargo-mudball4rust`
 `cargo install --locked cargo-dry4rust`
 `cargo install --locked cargo-crap4rust`

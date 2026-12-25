@@ -15,6 +15,7 @@ use serge4rust::gates::gate::Gate;
 use serge4rust::gates::grout_gate::GroutGate;
 use serge4rust::gates::iceberg_gate::IcebergGate;
 use serge4rust::gates::mudball_gate::MudballGate;
+use serge4rust::gates::octopus_gate::OctopusGate;
 use serge4rust::gates::shear_gate::ShearGate;
 use serge4rust::gates::shuck_gate::ShuckGate;
 use serge4rust::gates::stage::Stage;
@@ -38,6 +39,15 @@ const CORE_PACKAGE: &str = "stingy4rust-core";
 const HOST_PACKAGE: &str = "stingy4rust-host";
 const VALIDATION_PACKAGE: &str = "validation";
 const XTASK_PACKAGE: &str = "xtask";
+const PUBLISHED_PACKAGES: [&str; 4] = [CORE_PACKAGE, HOST_PACKAGE, BOARD_PACKAGE, CLI_PACKAGE];
+const MEASURED_PACKAGES: [&str; 6] = [
+    CORE_PACKAGE,
+    HOST_PACKAGE,
+    BOARD_PACKAGE,
+    CLI_PACKAGE,
+    VALIDATION_PACKAGE,
+    XTASK_PACKAGE,
+];
 const ALLOWED_CRATES: [&str; 1] = ["spin"];
 const CORE_DIRS: [&[&str]; 1] = [&["core"]];
 const CORE_ROOT: [&str; 3] = ["core", "src", "lib.rs"];
@@ -175,6 +185,13 @@ fn run_stage2() -> ExitCode {
     // measure, and it costs a second.
     let shear = ShearGate::new(&runner, manifest_path.clone());
 
+    // Then the octopus structs: no struct holding injected collaborators may
+    // write two of them on one path in more methods, or tangle them more, than
+    // a threshold or octopus4rust-baseline.json allows. Before mudball4rust,
+    // for stern4rust's reason: its corrections move methods and create files,
+    // which the folder rule then measures.
+    let octopus = OctopusGate::new(&runner, manifest_path.clone());
+
     // Then the folder tree as one DAG, for stern4rust's reason: its corrections
     // are files moved between folders and dependencies dropped. Every member,
     // xtask too, in one call over the root: no subfolder imports its parent
@@ -212,26 +229,14 @@ fn run_stage2() -> ExitCode {
         &runner,
         &parser,
         manifest_path.clone(),
-        vec![
-            String::from(CORE_PACKAGE),
-            String::from(HOST_PACKAGE),
-            String::from(BOARD_PACKAGE),
-            String::from(CLI_PACKAGE),
-        ],
+        PUBLISHED_PACKAGES.map(String::from).to_vec(),
         String::from(CRAP_THRESHOLD),
     );
 
     // Every member in one call rather than one call each, so one report covers
     // them all. validation's src/ -- the shared harness and one scenario type
     // per scenario file -- is mirrored and scored like core's and xtask's.
-    let measured = vec![
-        String::from(CORE_PACKAGE),
-        String::from(HOST_PACKAGE),
-        String::from(BOARD_PACKAGE),
-        String::from(CLI_PACKAGE),
-        String::from(VALIDATION_PACKAGE),
-        String::from(XTASK_PACKAGE),
-    ];
+    let measured = MEASURED_PACKAGES.map(String::from).to_vec();
 
     let twin = TwinGate::new(&runner, manifest_path.clone(), measured.clone());
     let iceberg = IcebergGate::new(
@@ -261,6 +266,7 @@ fn run_stage2() -> ExitCode {
         &grout,
         &shuck,
         &shear,
+        &octopus,
         &mudball,
         &dry,
         &crap,

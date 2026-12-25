@@ -38,6 +38,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the workspace's crates, follows the folder tree as one DAG, and no crate's
   figure rises above `mudball4rust-baseline.json`, which holds no offence.
   CI installs the tool.
+- Stage 2 runs cargo-octopus4rust right before mudball4rust, on serge4rust
+  0.3.7: no struct holding injected collaborators writes two of them on one
+  path in too many methods, or tangles them too much. No struct reaches a
+  threshold, so there is no baseline. CI installs the tool.
 
 ### Removed
 
